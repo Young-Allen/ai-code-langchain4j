@@ -1,0 +1,23 @@
+package com.example.aicodehelper.ai;
+
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.service.Result;
+import dev.langchain4j.service.SystemMessage;
+import dev.langchain4j.service.spring.AiService;
+
+import java.util.List;
+
+//@AiService
+public interface AiCodeHelperService {
+
+    @SystemMessage(fromResource = "system-prompt.txt")
+    String chat(String userMessage);
+
+    @SystemMessage(fromResource = "system-prompt.txt")
+    Report chatWithReport(UserMessage userMessage);
+
+    record Report(String name, List<String> messages){};
+
+    @SystemMessage(fromResource = "system-prompt.txt")
+    Result<String> chatWithRag(String userMessage);
+}
