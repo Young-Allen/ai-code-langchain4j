@@ -1,1 +1,3 @@
-spring.application.name=ai-code-helper
+spring:
+  profiles:
+    active: dev
